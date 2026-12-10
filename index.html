@@ -14,7 +14,7 @@
     <!-- Tailwind CSS via CDN (Zero-Build / Serverless Ready) -->
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- Configuração inline do Tailwind para suporte a Dark Mode por classe e paleta customizada -->
+    <!-- Configuração inline do Tailwind para suporte a Dark Mode por classe -->
     <script>
         tailwind.config = {
             darkMode: 'class',
@@ -22,13 +22,6 @@
                 extend: {
                     fontFamily: {
                         sans: ['Inter', 'system-ui', 'sans-serif'],
-                    },
-                    colors: {
-                        brand: {
-                            navy: '#0f172a',
-                            blue: '#1e3a8a',
-                            emerald: '#10b981',
-                        }
                     }
                 }
             }
@@ -42,15 +35,13 @@
 
     <!-- ===================================================================
          CABEÇALHO (HEADER)
-         Contém marca, alternador de tema (Claro/Escuro) e botão da API Key
          =================================================================== -->
     <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
             
-            <!-- Logotipo e Identidade Visual -->
+            <!-- Logotipo -->
             <a href="#" class="flex items-center gap-3 group focus:outline-none">
                 <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-900 via-blue-700 to-emerald-500 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
-                    <!-- Ícone Radar/Etiqueta de Preço -->
                     <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
                     </svg>
@@ -60,7 +51,7 @@
                         CaçaPreço <span class="text-emerald-600 dark:text-emerald-400">AI</span>
                     </span>
                     <p class="text-[11px] font-medium text-slate-500 dark:text-slate-400 hidden sm:block -mt-0.5">
-                        Radar Inteligente de Promoções Locais
+                        Motor Híbrido de Ofertas Locais
                     </p>
                 </div>
             </a>
@@ -75,11 +66,9 @@
                     aria-label="Alternar tema claro/escuro"
                     class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
                 >
-                    <!-- Ícone Sol (visível no modo escuro) -->
                     <svg id="iconSun" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
                     </svg>
-                    <!-- Ícone Lua (visível no modo claro) -->
                     <svg id="iconMoon" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
                     </svg>
@@ -105,24 +94,22 @@
          SEÇÃO HERO & FORMULÁRIO DE BUSCA INTELIGENTE
          =================================================================== -->
     <section class="relative bg-gradient-to-br from-slate-900 via-blue-950 to-blue-900 text-white py-10 sm:py-14 px-4 sm:px-6 lg:px-8 overflow-hidden">
-        <!-- Elementos decorativos de fundo -->
         <div class="absolute inset-0 opacity-10 pointer-events-none">
             <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-emerald-400 blur-3xl"></div>
             <div class="absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-blue-500 blur-3xl"></div>
         </div>
 
         <div class="relative max-w-5xl mx-auto">
-            <!-- Título Principal -->
             <div class="text-center mb-8">
                 <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 mb-3">
                     <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-                    Busca em tempo real com Google Gemini + Search Grounding
+                    Busca Web em Tempo Real + Inteligência Gemini
                 </span>
                 <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-2">
                     Encontre o menor preço na <span class="text-emerald-400">sua cidade</span>
                 </h1>
                 <p class="text-sm sm:text-base text-blue-100/80 max-w-2xl mx-auto">
-                    Nossa IA varre encartes digitais, redes de supermercados, farmácias e varejistas locais para comparar ofertas atualizadas em segundos.
+                    Nossa IA varre ofertas locais, grandes varejistas e comparadores em tempo real para listar os melhores preços do menor para o maior.
                 </p>
             </div>
 
@@ -131,7 +118,7 @@
                 <form id="searchForm" class="space-y-4">
                     <div class="grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-4">
                         
-                        <!-- Campo 1: Localização (Cidade e Estado) -->
+                        <!-- Campo 1: Localização -->
                         <div class="md:col-span-4">
                             <label for="locationInput" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
                                 Cidade e Estado
@@ -153,7 +140,7 @@
                             </div>
                         </div>
 
-                        <!-- Campo 2: Produto Desejado -->
+                        <!-- Campo 2: Produto -->
                         <div class="md:col-span-6">
                             <label for="productInput" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
                                 O que você procura?
@@ -174,7 +161,7 @@
                             </div>
                         </div>
 
-                        <!-- Botão de Submissão -->
+                        <!-- Botão Buscar -->
                         <div class="md:col-span-2 flex items-end">
                             <button
                                 id="searchBtn"
@@ -189,10 +176,8 @@
                         </div>
                     </div>
 
-                    <!-- Filtro Rápido de Categorias e Sugestões -->
+                    <!-- Filtro de Categorias e Sugestões -->
                     <div class="pt-2 border-t border-slate-100 dark:border-slate-800 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-                        
-                        <!-- Seletor de Categoria -->
                         <div id="categoryContainer" class="flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0 no-scrollbar">
                             <span class="text-xs font-semibold text-slate-400 whitespace-nowrap mr-1">Categoria:</span>
                             <button type="button" data-category="Todos" class="category-btn active px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all">
@@ -212,9 +197,8 @@
                             </button>
                         </div>
 
-                        <!-- Sugestões Rápidas (Chips clicáveis) -->
                         <div class="flex items-center gap-1.5 flex-wrap">
-                            <span class="text-xs text-slate-400">Populares:</span>
+                            <span class="text-xs text-slate-400">Testar:</span>
                             <button type="button" class="suggestion-chip text-xs px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors">
                                 Arroz 5kg
                             </button>
@@ -235,20 +219,20 @@
     </section>
 
     <!-- ===================================================================
-         CONTEÚDO PRINCIPAL (ESTADOS: INICIAL, LOADING, ERRO E RESULTADOS)
+         CONTEÚDO PRINCIPAL
          =================================================================== -->
     <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
 
-        <!-- 1. ESTADO INICIAL (BOAS-VINDAS) -->
+        <!-- 1. ESTADO INICIAL -->
         <div id="initialState" class="py-8">
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
                 <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
                     <div class="w-11 h-11 rounded-xl bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-400 flex items-center justify-center mb-4 font-bold text-lg">
                         1
                     </div>
-                    <h3 class="font-bold text-slate-900 dark:text-white mb-1.5">Configure sua Chave</h3>
+                    <h3 class="font-bold text-slate-900 dark:text-white mb-1.5">Configure e Teste sua API</h3>
                     <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                        Clique em <strong>Configurar API</strong> no topo e insira sua chave gratuita do Google AI Studio. Ela fica salva apenas no seu navegador.
+                        Clique em <strong>Configurar API</strong>, insira sua chave gratuita do Google AI Studio e use o botão <strong>Testar Conexão</strong> para validar os modelos disponíveis.
                     </p>
                 </div>
 
@@ -256,9 +240,9 @@
                     <div class="w-11 h-11 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-400 flex items-center justify-center mb-4 font-bold text-lg">
                         2
                     </div>
-                    <h3 class="font-bold text-slate-900 dark:text-white mb-1.5">Defina Cidade e Produto</h3>
+                    <h3 class="font-bold text-slate-900 dark:text-white mb-1.5">Motor Híbrido Inteligente</h3>
                     <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                        Informe sua cidade/estado e qualquer produto — desde itens básicos de mercado até eletrodomésticos ou materiais de obra.
+                        Usa o Google Search Grounding nativo quando disponível ou ativa automaticamente a busca web em tempo real para contas no plano gratuito.
                     </p>
                 </div>
 
@@ -268,28 +252,26 @@
                     </div>
                     <h3 class="font-bold text-slate-900 dark:text-white mb-1.5">Compare e Economize</h3>
                     <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                        A IA ordena automaticamente do menor para o maior preço, destaca o melhor negócio e mostra as lojas, validades e links.
+                        Os resultados são ordenados do menor para o maior preço com selo de <strong>MELHOR PREÇO</strong>, loja, validade e atalhos para encartes locais.
                     </p>
                 </div>
             </div>
         </div>
 
-        <!-- 2. ESTADO DE CARREGAMENTO (SKELETON LOADING + RADAR) -->
+        <!-- 2. ESTADO DE CARREGAMENTO (SKELETON LOADING) -->
         <div id="loadingState" class="hidden space-y-8">
-            <!-- Banner de Progresso da IA -->
             <div class="bg-white dark:bg-slate-900 border border-blue-100 dark:border-slate-800 rounded-2xl p-6 text-center max-w-2xl mx-auto shadow-sm">
                 <div class="radar-spinner mx-auto mb-4"></div>
                 <h2 class="text-lg font-bold text-slate-900 dark:text-white mb-1">
-                    Varrendo ofertas na região...
+                    Varrendo preços em tempo real...
                 </h2>
                 <p id="loadingStatusText" class="text-sm text-slate-500 dark:text-slate-400 animate-pulse">
-                    Conectando ao Google Gemini e consultando mercados locais em tempo real...
+                    Iniciando motor de busca inteligente...
                 </p>
             </div>
 
-            <!-- Grade de Cards Skeleton -->
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <div class="skeleton-card bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 space-y-4">
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 space-y-4">
                     <div class="h-5 w-28 bg-slate-200 dark:bg-slate-800 rounded-full animate-pulse"></div>
                     <div class="h-6 w-3/4 bg-slate-200 dark:bg-slate-800 rounded-lg animate-pulse"></div>
                     <div class="h-4 w-1/2 bg-slate-200 dark:bg-slate-800 rounded-lg animate-pulse"></div>
@@ -300,7 +282,7 @@
                     </div>
                     <div class="h-10 w-full bg-slate-200 dark:bg-slate-800 rounded-xl animate-pulse"></div>
                 </div>
-                <div class="skeleton-card bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 space-y-4">
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 space-y-4">
                     <div class="h-5 w-24 bg-slate-200 dark:bg-slate-800 rounded-full animate-pulse"></div>
                     <div class="h-6 w-4/5 bg-slate-200 dark:bg-slate-800 rounded-lg animate-pulse"></div>
                     <div class="h-4 w-2/5 bg-slate-200 dark:bg-slate-800 rounded-lg animate-pulse"></div>
@@ -311,7 +293,7 @@
                     </div>
                     <div class="h-10 w-full bg-slate-200 dark:bg-slate-800 rounded-xl animate-pulse"></div>
                 </div>
-                <div class="skeleton-card hidden lg:block bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 space-y-4">
+                <div class="hidden lg:block bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 space-y-4">
                     <div class="h-5 w-24 bg-slate-200 dark:bg-slate-800 rounded-full animate-pulse"></div>
                     <div class="h-6 w-3/4 bg-slate-200 dark:bg-slate-800 rounded-lg animate-pulse"></div>
                     <div class="h-4 w-1/2 bg-slate-200 dark:bg-slate-800 rounded-lg animate-pulse"></div>
@@ -335,7 +317,7 @@
             <h3 id="errorTitle" class="text-lg font-bold text-slate-900 dark:text-white mb-2">
                 Ops! Não foi possível concluir a busca
             </h3>
-            <p id="errorMessage" class="text-sm text-slate-600 dark:text-slate-400 mb-6 leading-relaxed">
+            <p id="errorMessage" class="text-sm text-slate-600 dark:text-slate-400 mb-6 leading-relaxed whitespace-pre-line">
                 Ocorreu um problema inesperado.
             </p>
             <div class="flex flex-wrap items-center justify-center gap-3">
@@ -345,18 +327,23 @@
             </div>
         </div>
 
-        <!-- 4. CONTAINER DE RESULTADOS ENCONTRADOS -->
+        <!-- 4. CONTAINER DE RESULTADOS -->
         <div id="resultsContainer" class="hidden space-y-6">
             
-            <!-- Resumo Estatístico da Varredura -->
+            <!-- Resumo Estatístico -->
             <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
                 <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                     <div>
-                        <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-1">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                            </svg>
-                            <span>Varredura Concluída (Menor para Maior Preço)</span>
+                        <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                            <span class="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                                </svg>
+                                Ordenado do Menor para o Maior Preço
+                            </span>
+                            <span id="searchEngineBadge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-blue-100 dark:bg-blue-900/50 text-blue-800 dark:text-blue-300">
+                                Motor Ativo
+                            </span>
                         </div>
                         <h2 id="resultsHeading" class="text-xl font-extrabold text-slate-900 dark:text-white">
                             Ofertas encontradas
@@ -364,7 +351,7 @@
                         <p id="resultsSummaryText" class="text-sm text-slate-600 dark:text-slate-400 mt-1"></p>
                     </div>
 
-                    <!-- Mini KPIs de Economia -->
+                    <!-- Mini KPIs -->
                     <div class="grid grid-cols-3 gap-3 shrink-0">
                         <div class="bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900/50 rounded-xl px-3.5 py-2.5 text-center">
                             <span class="block text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 uppercase">Menor Preço</span>
@@ -380,52 +367,54 @@
                         </div>
                     </div>
                 </div>
+
+                <!-- Atalhos Diretos para Encartes e Mapas da Cidade -->
+                <div id="localShortcutsBar" class="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center gap-2">
+                    <!-- Preenchido dinamicamente pelo app.js -->
+                </div>
             </div>
 
             <!-- Grade de Cards de Produtos -->
             <div id="offersGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Os cards serão injetados dinamicamente aqui via app.js -->
+                <!-- Cards injetados pelo app.js -->
             </div>
 
-            <!-- Fontes Verificadas pelo Google Search Grounding -->
+            <!-- Fontes Verificadas -->
             <div id="sourcesSection" class="hidden bg-slate-100/80 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 rounded-2xl p-5">
                 <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3 flex items-center gap-2">
                     <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-blue-600 dark:text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
                     </svg>
-                    Fontes consultadas em tempo real pelo Google Search
+                    Fontes reais consultadas nesta pesquisa
                 </h3>
                 <div id="searchQueriesList" class="flex flex-wrap gap-1.5 mb-3"></div>
                 <div id="groundingLinksList" class="flex flex-wrap gap-2"></div>
             </div>
 
-            <!-- Aviso Legal de Transparência -->
             <p class="text-xs text-center text-slate-400 dark:text-slate-500 pt-2">
-                Aviso: Os preços, estoques e validades são coletados em tempo real via Inteligência Artificial em encartes e portais públicos, podendo sofrer alterações no caixa ou por região. Confirme sempre na loja antes da compra.
+                Aviso: Preços e estoques são coletados em tempo real de portais públicos e podem variar conforme loja física, frete ou validade da promoção.
             </p>
         </div>
 
     </main>
 
     <!-- ===================================================================
-         RODAPÉ (FOOTER)
+         RODAPÉ
          =================================================================== -->
     <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-5 px-4 text-center text-xs text-slate-500 dark:text-slate-400">
         <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
             <p><strong>CaçaPreço AI</strong> — Comparador Inteligente de Ofertas Locais</p>
-            <p>Powered by Google Gemini 2.5 Flash &amp; Search Grounding</p>
+            <p>Arquitetura Híbrida Zero-Backend (Gemini API + Web Search)</p>
         </div>
     </footer>
 
     <!-- ===================================================================
-         MODAL DE CONFIGURAÇÃO DA API KEY (ARMAZENAMENTO EM LOCALSTORAGE)
+         MODAL DE CONFIGURAÇÃO E DIAGNÓSTICO DA API KEY
          =================================================================== -->
     <div id="apiKeyModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
-        <!-- Fundo escurecido -->
         <div id="modalBackdrop" class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm transition-opacity"></div>
 
-        <!-- Conteúdo do Modal -->
-        <div class="relative bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl max-w-md w-full p-6 z-10 animate-modal-in">
+        <div class="relative bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl max-w-lg w-full p-6 z-10 animate-modal-in max-h-[90vh] overflow-y-auto">
             <div class="flex items-start justify-between gap-4 mb-4">
                 <div class="flex items-center gap-3">
                     <div class="w-10 h-10 rounded-xl bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-400 flex items-center justify-center">
@@ -434,8 +423,8 @@
                         </svg>
                     </div>
                     <div>
-                        <h3 class="text-lg font-bold text-slate-900 dark:text-white">Chave da API Gemini</h3>
-                        <p class="text-xs text-slate-500 dark:text-slate-400">Armazenada com segurança apenas no seu navegador</p>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white">Chave da API Google Gemini</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Salva apenas no seu navegador (localStorage)</p>
                     </div>
                 </div>
                 <button id="closeApiModalBtn" type="button" aria-label="Fechar modal" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1">
@@ -447,7 +436,7 @@
 
             <div class="space-y-4">
                 <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed bg-slate-50 dark:bg-slate-800/80 p-3 rounded-xl border border-slate-200 dark:border-slate-700">
-                    Para evitar exposição de credenciais no código público, sua chave fica salva apenas no <code>localStorage</code> deste dispositivo e é enviada diretamente aos servidores do Google.
+                    Sua chave não fica exposta no GitHub. O sistema detecta automaticamente o melhor modelo disponível na sua conta e alterna para busca web híbrida se sua chave estiver no plano gratuito sem faturamento.
                 </p>
 
                 <div>
@@ -478,36 +467,42 @@
 
                 <div class="flex items-center justify-between text-xs">
                     <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="text-blue-600 dark:text-emerald-400 font-semibold hover:underline inline-flex items-center gap-1">
-                        Obter chave gratuita no Google AI Studio
+                        Gerar chave gratuita no Google AI Studio
                         <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                         </svg>
                     </a>
                 </div>
 
+                <!-- Caixa de Diagnóstico da Conexão -->
+                <div id="apiDiagnosticBox" class="hidden text-xs p-3 rounded-xl border bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700 space-y-1"></div>
+
                 <p id="modalFeedback" class="hidden text-xs font-medium"></p>
 
-                <div class="flex items-center justify-end gap-2 pt-2">
-                    <button id="clearApiKeyBtn" type="button" class="px-4 py-2.5 rounded-xl text-xs font-semibold text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 transition-colors">
-                        Remover Chave
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+                    <button id="testApiKeyBtn" type="button" class="px-3.5 py-2 rounded-xl border border-blue-200 dark:border-blue-800 bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 text-xs font-bold hover:bg-blue-100 dark:hover:bg-blue-900/50 transition-colors">
+                        Testar Conexão
                     </button>
-                    <button id="saveApiKeyBtn" type="button" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold shadow-md transition-colors">
-                        Salvar Chave
-                    </button>
+
+                    <div class="flex items-center gap-2">
+                        <button id="clearApiKeyBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 transition-colors">
+                            Remover
+                        </button>
+                        <button id="saveApiKeyBtn" type="button" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold shadow-md transition-colors">
+                            Salvar Chave
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- ===================================================================
-         NOTIFICAÇÃO TOAST FLUTUANTE
-         =================================================================== -->
+    <!-- TOAST -->
     <div id="toastNotification" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 dark:bg-slate-800 text-white px-4 py-3 rounded-xl shadow-xl border border-slate-700 text-sm font-medium flex items-center gap-2.5">
         <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
         <span id="toastMessage">Ação concluída</span>
     </div>
 
-    <!-- Script principal da aplicação -->
     <script src="app.js"></script>
 </body>
 </html>
