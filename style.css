@@ -1,9 +1,7 @@
 /* ==========================================================================
    CaçaPreço AI - Folha de Estilos Customizada
-   Complementa o Tailwind CSS com animações, estados de botões e utilitários.
    ========================================================================== */
 
-/* Ocultar barra de rolagem horizontal mantendo funcionalidade em mobile */
 .no-scrollbar::-webkit-scrollbar {
     display: none;
 }
@@ -13,12 +11,12 @@
 }
 
 /* ==========================================================================
-   BOTÕES DE CATEGORIA (ESTADOS PADRÃO E ATIVO)
+   BOTÕES DE CATEGORIA
    ========================================================================== */
 .category-btn {
-    background-color: #f1f5f9; /* slate-100 */
-    color: #475569;            /* slate-600 */
-    border: 1px solid #e2e8f0; /* slate-200 */
+    background-color: #f1f5f9;
+    color: #475569;
+    border: 1px solid #e2e8f0;
 }
 
 .category-btn:hover {
@@ -27,17 +25,16 @@
 }
 
 .category-btn.active {
-    background-color: #1e3a8a; /* blue-900 */
+    background-color: #1e3a8a;
     color: #ffffff;
     border-color: #1e3a8a;
     box-shadow: 0 4px 10px -2px rgba(30, 58, 138, 0.35);
 }
 
-/* Adaptação dos botões de categoria para Modo Escuro */
 .dark .category-btn {
-    background-color: #1e293b; /* slate-800 */
-    color: #cbd5e1;            /* slate-300 */
-    border-color: #334155;     /* slate-700 */
+    background-color: #1e293b;
+    color: #cbd5e1;
+    border-color: #334155;
 }
 
 .dark .category-btn:hover {
@@ -46,14 +43,14 @@
 }
 
 .dark .category-btn.active {
-    background-color: #10b981; /* emerald-500 */
+    background-color: #10b981;
     color: #0f172a;
     border-color: #10b981;
     box-shadow: 0 4px 12px -2px rgba(16, 185, 129, 0.35);
 }
 
 /* ==========================================================================
-   ANIMAÇÃO DO RADAR DE BUSCA (LOADING)
+   ANIMAÇÃO DO RADAR DE BUSCA
    ========================================================================== */
 .radar-spinner {
     width: 56px;
@@ -88,37 +85,21 @@
 }
 
 @keyframes spinRadar {
-    0% {
-        transform: rotate(0deg);
-    }
-    100% {
-        transform: rotate(360deg);
-    }
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
 }
 
 @keyframes pulseCore {
-    0%, 100% {
-        transform: scale(0.85);
-        opacity: 0.7;
-    }
-    50% {
-        transform: scale(1.25);
-        opacity: 1;
-    }
+    0%, 100% { transform: scale(0.85); opacity: 0.7; }
+    50% { transform: scale(1.25); opacity: 1; }
 }
 
 /* ==========================================================================
-   ANIMAÇÃO SUAVE DE ENTRADA DOS CARDS E MODAL
+   ANIMAÇÕES DOS CARDS E MODAL
    ========================================================================== */
 @keyframes fadeSlideUp {
-    from {
-        opacity: 0;
-        transform: translateY(14px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
 .offer-card-enter {
@@ -126,21 +107,14 @@
 }
 
 @keyframes modalPop {
-    from {
-        opacity: 0;
-        transform: scale(0.95) translateY(8px);
-    }
-    to {
-        opacity: 1;
-        transform: scale(1) translateY(0);
-    }
+    from { opacity: 0; transform: scale(0.95) translateY(8px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
 }
 
 .animate-modal-in {
     animation: modalPop 0.2s ease-out forwards;
 }
 
-/* Destaque sutil no card de Melhor Preço */
 .best-price-card {
     box-shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.18), 0 4px 10px -6px rgba(16, 185, 129, 0.1);
 }
